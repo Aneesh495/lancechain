@@ -31,4 +31,5 @@ jobs:
           cache: npm
           cache-dependency-path: package-lock.json
       - run: npm ci
+      - run: python3 scripts/test_extract_abis.py
       - run: npm run build --workspace apps/web
