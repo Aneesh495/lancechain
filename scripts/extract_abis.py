@@ -10,18 +10,18 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 CONTRACTS_OUT = ROOT_DIR / "packages" / "contracts" / "out"
 SDK_ABI_DIR = ROOT_DIR / "packages" / "sdk" / "src" / "abi"
 
-SDK_ABI_DIR.mkdir(parents=True, exist_ok=True)
-
 CONTRACTS = {
     "LancechainEscrow": CONTRACTS_OUT / "LancechainEscrow.sol" / "LancechainEscrow.json",
     "LancechainReputation": CONTRACTS_OUT / "LancechainReputation.sol" / "LancechainReputation.json",
     "MockERC20": CONTRACTS_OUT / "MockERC20.sol" / "MockERC20.json",
 }
 
+missing = [str(path) for path in CONTRACTS.values() if not path.is_file()]
+if missing:
+    raise SystemExit("Missing build artifacts: " + ", ".join(missing))
+
+SDK_ABI_DIR.mkdir(parents=True, exist_ok=True)
 for name, json_path in CONTRACTS.items():
-    if not json_path.exists():
-        print(f"Skipping {name}: {json_path} does not exist")
-        continue
 
     with open(json_path, "r", encoding="utf-8") as f:
         data = json.load(f)
